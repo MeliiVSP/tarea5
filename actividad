@@ -1,0 +1,35 @@
+def seleccionar_actividades(actividades):
+    actividades_ordenadas = sorted(actividades, key=lambda x: x[1])
+    seleccion = []
+    fin_actual = -1
+
+    for inicio, fin in actividades_ordenadas:
+        if inicio >= fin_actual:
+            seleccion.append((inicio, fin))
+            fin_actual = fin
+    return seleccion
+
+
+def main():
+    while True:
+        n = int(input("Número de actividades (0 para salir): "))
+        if n == 0:
+            break
+
+        actividades = []
+        for i in range(n):
+            inicio = float(input(f"Inicio de la actividad {i+1}: "))
+            fin = float(input(f"Fin de la actividad {i+1}: "))
+            actividades.append((inicio, fin))
+
+        seleccion = seleccionar_actividades(actividades)
+
+        print("Actividades seleccionadas:")
+        for inicio, fin in seleccion:
+            print(f"Actividad de {inicio} a {fin}")
+        print("Total seleccionadas:", len(seleccion))
+        print("-" * 25)
+
+
+if __name__ == "__main__":
+    main()

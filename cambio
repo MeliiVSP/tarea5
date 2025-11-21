@@ -1,0 +1,28 @@
+def cambio_voraz(N):
+    monedas = [25, 10, 5, 1]
+    resultado = {}
+    restante = N
+
+    for moneda in monedas:
+        cantidad = restante // moneda
+        if cantidad > 0:
+            resultado[moneda] = cantidad
+            restante -= cantidad * moneda
+    return resultado
+
+
+def main():
+    while True:
+        N = int(input("Ingresa una cantidad N (0 para salir): "))
+        if N == 0:
+            break
+        r = cambio_voraz(N)
+        print("Desglose del cambio para", N)
+        for m in sorted(r.keys(), reverse=True):
+            print(m, ":", r[m])
+        print("-" * 20)
+
+
+if __name__ == "__main__":
+    main()
+

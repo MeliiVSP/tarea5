@@ -1,0 +1,60 @@
+def limpiar_valor(x):
+    x = x.replace("$", "").strip()
+    if x == "":
+        return 0.0
+    return float(x)
+
+def limpiar_peso(x):
+    x = x.replace("kg", "").strip()
+    if x == "":
+        return 0.0
+    return float(x)
+
+def mochila_fraccionaria(capacidad, objetos):
+    objetos_ordenados = sorted(objetos, key=lambda x: x[0] / x[1], reverse=True)
+    valor_total = 0
+    seleccion = []
+    for valor, peso in objetos_ordenados:
+        if capacidad == 0:
+            break
+        if peso <= capacidad:
+            seleccion.append((valor, peso, 1))
+            valor_total += valor
+            capacidad -= peso
+        else:
+            fraccion = capacidad / peso
+            seleccion.append((valor, peso, fraccion))
+            valor_total += valor * fraccion
+            capacidad = 0
+    return seleccion, valor_total
+
+def main():
+    while True:
+        cap_input = input("Capacidad de la mochila (0 para salir): ")
+        if cap_input.strip().startswith("0"):
+            break
+        cap = limpiar_peso(cap_input)
+
+        n = int(input("Cantidad de artículos: "))
+        objetos = []
+
+        for i in range(n):
+            v = input(f"Valor del artículo {i+1}: ")
+            p = input(f"Peso del artículo {i+1}: ")
+            valor = limpiar_valor(v)
+            peso = limpiar_peso(p)
+            objetos.append((valor, peso))
+
+        seleccion, total = mochila_fraccionaria(cap, objetos)
+
+        print("Artículos tomados:")
+        for valor, peso, frac in seleccion:
+            if frac == 1:
+                print(f"Valor ${valor}, peso {peso}kg, tomado completo")
+            else:
+                print(f"Valor ${valor}, peso {peso}kg, tomado {frac*100:.2f}%")
+        print("Valor total obtenido: $", total)
+        print("-" * 25)
+
+if __name__ == "__main__":
+    main()
